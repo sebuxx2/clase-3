@@ -1,0 +1,43 @@
+<div class="contenedor">
+
+  <h1>Gestión de productos</h1>
+
+  <p>Listado de productos cargados desde un servicio.</p>
+
+  <button (click)="agregarProducto()">Agregar producto</button>
+
+  @if (productos.length === 0) {
+    <p class="mensaje-vacio">No hay productos cargados.</p>
+  }
+
+  @if (productos.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Fecha de alta</th>
+          <th>Precio con descuento</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (producto of productos; track producto.id) {
+          <tr>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.precio | currency:'ARS':'symbol':'1.2-2' }}</td>
+            <td>{{ producto.fechaAlta | date:'dd/MM/yyyy' }}</td>
+            <td>{{ producto.precio | descuento:porcentajeDescuento | currency:'ARS':'symbol':'1.2-2' }}</td>
+            <td>
+              <button (click)="eliminarProducto(producto.id)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <p>Descuento aplicado: {{ porcentajeDescuento }}%</p>
+  }
+
+</div>
